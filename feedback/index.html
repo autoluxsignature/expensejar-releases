@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f5a50">
+<title>Tester feedback · ExpenseJar</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#ebe9e4;color:#1a1a1a;line-height:1.5}
+header{background:#0f5a50;color:#fff;padding:30px 22px 34px}
+header .top{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto}
+header a{color:#cfe9e3;text-decoration:none;font-size:15px}
+header h1{margin:12px auto 4px;font-size:28px;max-width:760px}header p{margin:0 auto;opacity:.88;max-width:760px}
+.lang{display:flex;background:rgba(255,255,255,.15);border-radius:18px;padding:3px}
+.lang button{border:0;background:none;color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:15px;cursor:pointer}
+.lang button.on{background:#fff;color:#0f5a50}
+main{max-width:760px;margin:-16px auto 40px;padding:0 14px}
+section{background:#f8f7f3;border-radius:22px;padding:18px 20px;margin-top:12px}
+h2{font-size:18px;margin:0 0 4px}.hint{color:#666;font-size:14px;margin:0 0 12px}
+label.f{display:block;font-weight:600;font-size:14.5px;margin:12px 0 6px}
+input[type=text],input[type=email],textarea,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d6d3cc;border-radius:14px;background:#fff;color:#1a1a1a}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #0f5a50;border-color:#0f5a50}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:20px;border:1px solid #d6d3cc;background:#fff;font-size:14.5px;cursor:pointer;user-select:none}
+.opt input:checked+span{background:#0f5a50;border-color:#0f5a50;color:#fff;font-weight:600}
+.opt input:focus-visible+span{outline:2px solid #0f5a50;outline-offset:2px}
+.opt input[type=checkbox]+span:before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid currentColor;opacity:.6}
+.opt input[type=checkbox]:checked+span:before{content:"✓";opacity:1;border:0;width:auto;height:auto;font-size:13px}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.stars input{position:absolute;opacity:0;pointer-events:none}
+.stars label{font-size:38px;line-height:1;color:#cfccc4;cursor:pointer}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#e8a317}
+.stars input:focus-visible+label{outline:2px solid #0f5a50;border-radius:6px}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.scale .opt span{width:100%;justify-content:center;text-align:center;border-radius:14px;padding:10px 6px;font-size:13.5px}
+@media(max-width:520px){.scale{grid-template-columns:1fr 1fr}}
+.send{width:100%;height:54px;border:0;border-radius:27px;background:#0f5a50;color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:6px}
+.send:disabled{opacity:.6}
+.msg{border-radius:16px;padding:14px 16px;margin-top:12px;font-size:15px;display:none}
+.msg.ok{display:block;background:#dcf2e9;color:#0b4a3c}.msg.err{display:block;background:#fde8e6;color:#8a1c12}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.req{color:#b3261e}
+footer{text-align:center;color:#666;font-size:14px;padding:0 16px 30px}
+</style></head><body>
+<header><div class="top"><a href="../">← ExpenseJar</a><div class="lang"><button type="button" data-l="en" class="on">EN</button><button type="button" data-l="de">DE</button></div></div>
+<h1 data-t="title">Tester feedback</h1><p data-t="intro">Thank you for testing ExpenseJar! Tell me what works, what breaks and what you would like to see. It takes about 2 minutes.</p></header>
+<main><form id="fb" novalidate>
+
+<section><h2 data-t="s1">Overall</h2>
+<label class="f" data-t="rate">How do you like the app so far? <span class="req">*</span></label>
+<div class="stars" role="radiogroup">
+<input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5">★</label>
+<input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4">★</label>
+<input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3">★</label>
+<input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2">★</label>
+<input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1">★</label>
+</div>
+<label class="f" data-t="ease">How easy is it to use?</label>
+<div class="scale">
+<label class="opt"><input type="radio" name="ease" value="very easy"><span data-t="e1">Very easy</span></label>
+<label class="opt"><input type="radio" name="ease" value="easy"><span data-t="e2">Easy</span></label>
+<label class="opt"><input type="radio" name="ease" value="ok"><span data-t="e3">Okay</span></label>
+<label class="opt"><input type="radio" name="ease" value="hard"><span data-t="e4">Hard</span></label>
+</div>
+<label class="f" data-t="recommend">Would you recommend it to a friend?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="recommend" value="yes"><span data-t="yes">Yes</span></label>
+<label class="opt"><input type="radio" name="recommend" value="maybe"><span data-t="maybe">Maybe</span></label>
+<label class="opt"><input type="radio" name="recommend" value="no"><span data-t="no">No</span></label>
+</div></section>
+
+<section><h2 data-t="s2">Stability</h2>
+<label class="f" data-t="stab">How stable was the app? <span class="req">*</span></label>
+<div class="scale">
+<label class="opt"><input type="radio" name="stability" value="no problems"><span data-t="st1">No problems</span></label>
+<label class="opt"><input type="radio" name="stability" value="small glitches"><span data-t="st2">Small glitches</span></label>
+<label class="opt"><input type="radio" name="stability" value="crashed sometimes"><span data-t="st3">Crashed sometimes</span></label>
+<label class="opt"><input type="radio" name="stability" value="crashed often"><span data-t="st4">Crashed often</span></label>
+</div>
+<label class="f" data-t="speed">How fast does it feel?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="speed" value="fast"><span data-t="sp1">Fast</span></label>
+<label class="opt"><input type="radio" name="speed" value="ok"><span data-t="sp2">Okay</span></label>
+<label class="opt"><input type="radio" name="speed" value="slow"><span data-t="sp3">Slow</span></label>
+</div>
+<label class="f" data-t="probs">Did you notice any of these problems?</label>
+<div class="opts" data-group="problems">
+<label class="opt"><input type="checkbox" name="problems" value="app closed or froze"><span data-t="p1">App closed or froze</span></label>
+<label class="opt"><input type="checkbox" name="problems" value="sign-in problems"><span data-t="p2">Sign-in problems</span></label>
+<label class="opt"><input type="checkbox" name="problems" value="data missing or not synced"><span data-t="p3">Data missing / not synced</span></label>
+<label class="opt"><input type="checkbox" name="problems" value="receipt scan wrong"><span data-t="p4">Receipt scan read it wrong</span></label>
+<label class="opt"><input type="checkbox" name="problems" value="keyboard covers field"><span data-t="p5">Keyboard covers the field</span></label>
+<label class="opt"><input type="checkbox" name="problems" value="text or buttons overlap"><span data-t="p6">Text or buttons overlap</span></label>
+<label class="opt"><input type="checkbox" name="problems" value="fuel prices or map"><span data-t="p7">Fuel prices / map</span></label>
+<label class="opt"><input type="checkbox" name="problems" value="notifications"><span data-t="p8">Notifications</span></label>
+<label class="opt"><input type="checkbox" name="problems" value="fingerprint or passcode"><span data-t="p9">Fingerprint / passcode</span></label>
+<label class="opt"><input type="checkbox" name="problems" value="battery or slow"><span data-t="p10">Battery drain / slow</span></label>
+</div>
+<label class="f" for="bugs" data-t="bugs">What went wrong? Steps to repeat it help a lot.</label>
+<textarea id="bugs" name="bugs" maxlength="3000" data-ph="bugsph" placeholder="E.g. I opened Split, tapped Scan, and the app closed."></textarea>
+</section>
+
+<section><h2 data-t="s3">Features</h2>
+<label class="f" data-t="used">Which features did you use?</label>
+<div class="opts">
+<label class="opt"><input type="checkbox" name="used" value="add expenses"><span data-t="u1">Add expenses</span></label>
+<label class="opt"><input type="checkbox" name="used" value="receipt scan"><span data-t="u2">Receipt scan</span></label>
+<label class="opt"><input type="checkbox" name="used" value="voice entry"><span data-t="u3">Voice entry</span></label>
+<label class="opt"><input type="checkbox" name="used" value="insights and history"><span data-t="u4">Insights & history</span></label>
+<label class="opt"><input type="checkbox" name="used" value="budgets and salary bar"><span data-t="u5">Budgets & salary bar</span></label>
+<label class="opt"><input type="checkbox" name="used" value="savings goals"><span data-t="u6">Savings goals</span></label>
+<label class="opt"><input type="checkbox" name="used" value="split groups"><span data-t="u7">Split groups</span></label>
+<label class="opt"><input type="checkbox" name="used" value="fuel prices and map"><span data-t="u8">Fuel prices & map</span></label>
+<label class="opt"><input type="checkbox" name="used" value="car and fuel log"><span data-t="u9">Car & fill-ups</span></label>
+<label class="opt"><input type="checkbox" name="used" value="loyalty cards"><span data-t="u10">Loyalty cards</span></label>
+<label class="opt"><input type="checkbox" name="used" value="widgets"><span data-t="u11">Home screen widgets</span></label>
+<label class="opt"><input type="checkbox" name="used" value="bank statement import"><span data-t="u12">Bank statement import</span></label>
+</div>
+<label class="f" for="best" data-t="best">Which feature do you like most?</label>
+<select id="best" name="best">
+<option value="" data-t="pick">Choose one…</option>
+<option data-t="u1" value="add expenses">Add expenses</option><option data-t="u2" value="receipt scan">Receipt scan</option><option data-t="u4" value="insights and history">Insights & history</option><option data-t="u5" value="budgets and salary bar">Budgets & salary bar</option><option data-t="u6" value="savings goals">Savings goals</option><option data-t="u7" value="split groups">Split groups</option><option data-t="u8" value="fuel prices and map">Fuel prices & map</option><option data-t="u10" value="loyalty cards">Loyalty cards</option>
+</select>
+<label class="f" data-t="wish">Which new features would you like?</label>
+<div class="opts">
+<label class="opt"><input type="checkbox" name="wishes" value="automatic bank sync"><span data-t="w1">Automatic bank sync</span></label>
+<label class="opt"><input type="checkbox" name="wishes" value="bill and subscription reminders"><span data-t="w2">Bill & subscription reminders</span></label>
+<label class="opt"><input type="checkbox" name="wishes" value="export to pdf or excel"><span data-t="w3">Export to PDF / Excel</span></label>
+<label class="opt"><input type="checkbox" name="wishes" value="shared budget with partner"><span data-t="w4">Shared budget with partner</span></label>
+<label class="opt"><input type="checkbox" name="wishes" value="investments and net worth"><span data-t="w5">Investments & net worth</span></label>
+<label class="opt"><input type="checkbox" name="wishes" value="tax and receipts archive"><span data-t="w6">Tax receipts archive</span></label>
+<label class="opt"><input type="checkbox" name="wishes" value="more charts"><span data-t="w7">More charts</span></label>
+<label class="opt"><input type="checkbox" name="wishes" value="ev charging prices"><span data-t="w8">EV charging prices</span></label>
+<label class="opt"><input type="checkbox" name="wishes" value="iphone version"><span data-t="w9">iPhone version</span></label>
+<label class="opt"><input type="checkbox" name="wishes" value="web version"><span data-t="w10">Web / PC version</span></label>
+</div>
+<label class="f" for="ideas" data-t="ideas">Your ideas and suggestions</label>
+<textarea id="ideas" name="ideas" maxlength="3000" data-ph="ideasph" placeholder="Anything you would add, remove or change…"></textarea>
+<label class="f" data-t="pay">Would you pay for a Pro version with extra features?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="pay" value="yes"><span data-t="yes">Yes</span></label>
+<label class="opt"><input type="radio" name="pay" value="maybe"><span data-t="maybe">Maybe</span></label>
+<label class="opt"><input type="radio" name="pay" value="no, free only"><span data-t="free">No, free only</span></label>
+</div></section>
+
+<section><h2 data-t="s4">About you (optional)</h2>
+<div class="grid">
+<div><label class="f" for="name" data-t="name">Name</label><input type="text" id="name" name="name" maxlength="80" autocomplete="name"></div>
+<div><label class="f" for="email" data-t="email">Email (if I may reply)</label><input type="email" id="email" name="email" maxlength="120" autocomplete="email"></div>
+<div><label class="f" for="device" data-t="device">Phone model</label><input type="text" id="device" name="device" maxlength="80" data-ph="deviceph" placeholder="E.g. Samsung Galaxy S23"></div>
+<div><label class="f" for="version" data-t="version">App version (More → Settings → App updates)</label><input type="text" id="version" name="version" maxlength="30" placeholder="3.5.2"></div>
+</div>
+<div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="hint" style="margin-top:12px" data-t="privacy">Your answers are only used to improve ExpenseJar and are not shared. See the <a href="../privacy.html">privacy policy</a>.</p>
+<button type="submit" class="send" id="send" data-t="sendbtn">Send feedback</button>
+<div class="msg" id="msg" role="status"></div>
+</section>
+</form></main>
+<footer>ExpenseJar · LAstudio · <a href="../impressum.html">Impressum</a></footer>
+
+<!-- Firebase (same project as the app). Paste the firebaseConfig values from your config.js below.
+     These web keys are not secret: the Firestore rules decide what anyone may do. -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAGZjXy8y4L0fOVgR92OFv7kY4vMp8N-_g",
+  authDomain: "expensejar-cc5b2.firebaseapp.com",
+  projectId: "expensejar-cc5b2",
+  appId: "1:530707010830:web:92f05ecadae172f7ee735f"
+};
+const FALLBACK_EMAIL = "review.expensejar@gmail.com"; // used only if saving fails
+
+const DE={title:'Tester-Feedback',intro:'Danke, dass du ExpenseJar testest! Sag mir, was gut funktioniert, was kaputt ist und was du dir wünschst. Dauert etwa 2 Minuten.',s1:'Insgesamt',rate:'Wie gefällt dir die App bisher? <span class="req">*</span>',ease:'Wie einfach ist die Bedienung?',e1:'Sehr einfach',e2:'Einfach',e3:'Geht so',e4:'Schwierig',recommend:'Würdest du sie Freunden empfehlen?',yes:'Ja',maybe:'Vielleicht',no:'Nein',s2:'Stabilität',stab:'Wie stabil lief die App? <span class="req">*</span>',st1:'Keine Probleme',st2:'Kleine Fehler',st3:'Manchmal abgestürzt',st4:'Oft abgestürzt',speed:'Wie schnell fühlt sie sich an?',sp1:'Schnell',sp2:'Okay',sp3:'Langsam',probs:'Ist dir eines dieser Probleme aufgefallen?',p1:'App geschlossen oder eingefroren',p2:'Probleme beim Anmelden',p3:'Daten fehlen / nicht synchron',p4:'Belegscan falsch gelesen',p5:'Tastatur verdeckt das Feld',p6:'Text oder Buttons überlappen',p7:'Spritpreise / Karte',p8:'Benachrichtigungen',p9:'Fingerabdruck / Code',p10:'Akku / langsam',bugs:'Was ist schiefgelaufen? Schritte zum Nachstellen helfen sehr.',bugsph:'Z. B. Split geöffnet, auf Scannen getippt, dann hat sich die App geschlossen.',s3:'Funktionen',used:'Welche Funktionen hast du genutzt?',u1:'Ausgaben erfassen',u2:'Belegscan',u3:'Spracheingabe',u4:'Auswertung & Verlauf',u5:'Budgets & Gehaltsbalken',u6:'Sparziele',u7:'Split-Gruppen',u8:'Spritpreise & Karte',u9:'Auto & Tankfüllungen',u10:'Kundenkarten',u11:'Widgets',u12:'Kontoauszug-Import',best:'Welche Funktion gefällt dir am besten?',pick:'Bitte wählen…',wish:'Welche neuen Funktionen wünschst du dir?',w1:'Automatischer Bankabgleich',w2:'Erinnerung an Rechnungen & Abos',w3:'Export als PDF / Excel',w4:'Gemeinsames Budget mit Partner',w5:'Geldanlagen & Vermögen',w6:'Steuer-Belegarchiv',w7:'Mehr Diagramme',w8:'Ladepreise für E-Autos',w9:'iPhone-Version',w10:'Web- / PC-Version',ideas:'Deine Ideen und Vorschläge',ideasph:'Was würdest du hinzufügen, entfernen oder ändern…',pay:'Würdest du für eine Pro-Version mit Extras zahlen?',free:'Nein, nur kostenlos',s4:'Über dich (freiwillig)',name:'Name',email:'E-Mail (falls ich antworten darf)',device:'Handymodell',deviceph:'Z. B. Samsung Galaxy S23',version:'App-Version (Mehr → Einstellungen → App-Updates)',privacy:'Deine Antworten werden nur zur Verbesserung von ExpenseJar genutzt und nicht weitergegeben. Siehe <a href="../privacy.html">Datenschutzerklärung</a>.',sendbtn:'Feedback senden',sending:'Wird gesendet…',ok:'Danke! Dein Feedback ist angekommen. 🙌',need:'Bitte gib eine Sternebewertung und die Stabilität an.',fail:'Senden hat nicht geklappt. Dein Mailprogramm öffnet sich mit deinem Feedback – bitte dort absenden.'};
+const EN={sending:'Sending…',ok:'Thank you! Your feedback has arrived. 🙌',need:'Please give a star rating and choose how stable the app was.',fail:'Sending did not work. Your email app opens with your feedback – please send it from there.'};
+const ORIG={};document.querySelectorAll('[data-t]').forEach(e=>ORIG[e.dataset.t+'|'+(e.tagName)]=e.innerHTML);
+document.querySelectorAll('[data-ph]').forEach(e=>ORIG['ph|'+e.dataset.ph]=e.placeholder);
+let lang=(localStorage.getItem('fb.lang')||(navigator.language||'').slice(0,2))==='de'?'de':'en';
+function t(k){return (lang==='de'?DE[k]:EN[k])||k}
+function setLang(l){lang=l;localStorage.setItem('fb.lang',l);document.documentElement.lang=l;
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;e.innerHTML=l==='de'&&DE[k]?DE[k]:ORIG[k+'|'+e.tagName]});
+ document.querySelectorAll('[data-ph]').forEach(e=>{const k=e.dataset.ph;e.placeholder=l==='de'&&DE[k]?DE[k]:ORIG['ph|'+k]})}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(lang);
+const q=new URLSearchParams(location.search);if(q.get('v'))document.getElementById('version').value=q.get('v').slice(0,30);
+
+let db=null;
+try{if(window.firebase&&!FIREBASE_CONFIG.apiKey.startsWith('PASTE')){firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore()}}catch(e){db=null}
+
+const form=document.getElementById('fb'),msg=document.getElementById('msg'),btn=document.getElementById('send');
+function val(n){const e=form.querySelector(`[name="${n}"]:checked`);return e?e.value:''}
+function vals(n){return [...form.querySelectorAll(`[name="${n}"]:checked`)].map(e=>e.value)}
+function txt(n){return (form.elements[n]?.value||'').trim()}
+function show(cls,k){msg.className='msg '+cls;msg.textContent=t(k)}
+form.addEventListener('submit',async e=>{e.preventDefault();
+ if(txt('website'))return;                      // bots fill hidden fields
+ const data={rating:+val('rating')||0,ease:val('ease'),recommend:val('recommend'),stability:val('stability'),speed:val('speed'),
+  problems:vals('problems'),bugs:txt('bugs'),used:vals('used'),best:txt('best'),wishes:vals('wishes'),ideas:txt('ideas'),pay:val('pay'),
+  name:txt('name'),email:txt('email'),device:txt('device'),version:txt('version'),lang,ua:navigator.userAgent.slice(0,200)};
+ if(!data.rating||!data.stability){show('err','need');msg.scrollIntoView({behavior:'smooth',block:'center'});return}
+ btn.disabled=true;btn.textContent=t('sending');
+ try{
+  if(!db)throw new Error('not set up');
+  await db.collection('feedback').add({...data,ts:firebase.firestore.FieldValue.serverTimestamp()});
+  form.reset();show('ok','ok');
+ }catch(err){
+  const body=Object.entries(data).map(([k,v])=>`${k}: ${Array.isArray(v)?v.join(', '):v}`).join('\n');
+  show('err','fail');
+  location.href=`mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent('ExpenseJar feedback')}&body=${encodeURIComponent(body)}`;
+ }finally{btn.disabled=false;btn.textContent=t('sendbtn');setLang(lang)}
+ msg.scrollIntoView({behavior:'smooth',block:'center'})});
+</script>
+</body></html>
